@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrea D. Hendrix, PMP — Senior Program Manager</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1a2e4a;
+      --blue:   #2563a8;
+      --accent: #3b82c4;
+      --light:  #f4f7fb;
+      --border: #d4dde8;
+      --text:   #1e2d3d;
+      --muted:  #5a6f85;
+      --white:  #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 60px 40px 50px;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+    header .title-line {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a8c4e0;
+      margin: 8px 0 20px;
+    }
+    header .tagline {
+      font-size: 1.05rem;
+      color: #cddaeb;
+      max-width: 680px;
+      line-height: 1.65;
+    }
+    .contact-bar {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: .9rem;
+      color: #a8c4e0;
+    }
+    .contact-bar a { color: #7db8e8; }
+    .contact-bar span::before { content: "·"; margin-right: 6px; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--blue);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      list-style: none;
+      padding: 0 40px;
+    }
+    nav li a {
+      display: block;
+      padding: 14px 18px;
+      color: #daeaf8;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    nav li a:hover { color: var(--white); text-decoration: none; background: rgba(255,255,255,.1); }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    section { padding-top: 56px; }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.3px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 28px;
+    }
+    h2 span {
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--blue);
+      margin-right: 10px;
+      vertical-align: middle;
+      border-radius: 2px;
+    }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .highlight-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      padding: 20px 22px;
+    }
+    .highlight-card .award {
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .highlight-card p {
+      font-size: .95rem;
+      color: var(--text);
+    }
+
+    /* ── COMPETENCIES ── */
+    .competencies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      background: var(--light);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+
+    /* ── EXPERIENCE ── */
+    .job { margin-bottom: 40px; }
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .job-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .job-dates {
+      font-size: .85rem;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .job-company {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .job ul {
+      padding-left: 18px;
+    }
+    .job ul li {
+      font-size: .95rem;
+      margin-bottom: 9px;
+      line-height: 1.55;
+    }
+
+    /* ── METRICS ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .metric-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+    .metric-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #7db8e8;
+    }
+    .metric-card .label {
+      font-size: .8rem;
+      color: #a8c4e0;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ── SKILLS ── */
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tool-tag {
+      background: var(--navy);
+      color: #cddaeb;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item { margin-bottom: 18px; }
+    .edu-item strong { display: block; color: var(--navy); font-size: .95rem; }
+    .edu-item span { font-size: .875rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      margin-top: 56px;
+    }
+    .cta-section h2 {
+      border: none;
+      padding: 0;
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+    }
+    .cta-section p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: .95rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 5px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .btn:hover { opacity: .85; text-decoration: none; }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      margin-left: 12px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: #7a98b8;
+      text-align: center;
+      padding: 24px 40px;
+      font-size: .85rem;
+      margin-top: 0;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 40px 24px 36px; }
+      header h1 { font-size: 1.8rem; }
+      main { padding: 0 24px 60px; }
+      nav ul { padding: 0 10px; }
+      nav li a { padding: 13px 12px; font-size: .8rem; }
+      .job-header { flex-direction: column; }
+      .btn-outline { margin-left: 0; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <h1>Andrea D. Hendrix, PMP</h1>
+    <div class="title-line">Senior Program Manager &nbsp;·&nbsp; PMO Governance &amp; Enterprise Delivery</div>
+    <p class="tagline">15+ years governing complex, cross-functional programs and building delivery frameworks across global, matrixed organizations. Known for translating ambiguous strategic priorities into structured, executable programs that deliver measurable results.</p>
+    <div class="contact-bar">
+      <span style="margin-right:0">Nashville, TN</span>
+      <span>615-438-1684</span>
+      <span><a href="mailto:Hendrix.Andrea2@gmail.com">Hendrix.Andrea2@gmail.com</a></span>
+      <span><a href="https://linkedin.com/in/andrea-h-1b625b3" target="_blank">LinkedIn</a></span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#competencies">Competencies</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Tools</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- CAREER HIGHLIGHTS -->
+  <section id="highlights">
+    <h2><span></span>Career Highlights</h2>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="award">Nissan Americas Cross-Functional Team MVP · 2024</div>
+        <p>Selected as the most valuable contributor to project success from a 20-person cross-functional team spanning global operations.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="award">Global Chairman's Award · 2022</div>
+        <p>Recognized by the Global PMO for delivering a project best aligned with company values — the highest distinction awarded by the organization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY METRICS -->
+  <section>
+    <h2><span></span>Impact by the Numbers</h2>
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="number">15+</div>
+        <div class="label">Years at PMO Level</div>
+      </div>
+      <div class="metric-card">
+        <div class="number">300+</div>
+        <div class="label">Employees Credentialed via Decision Methodology Program</div>
+      </div>
+      <div class="metric-card">
+        <div class="number">27%</div>
+        <div class="label">Growth in CPO Sales</div>
+      </div>
+      <div class="metric-card">
+        <div class="number">30%</div>
+        <div class="label">Reduction in Manual Accounting</div>
+      </div>
+      <div class="metric-card">
+        <div class="number">90%</div>
+        <div class="label">Standards Adherence Achieved (up from 75%)</div>
+      </div>
+      <div class="metric-card">
+        <div class="number">$5M+</div>
+        <div class="label">Revenue Automation Solution Delivered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section id="competencies">
+    <h2><span></span>Core Competencies</h2>
+    <div class="competencies">
+      <span class="tag">Strategic Program Leadership</span>
+      <span class="tag">PMO Governance</span>
+      <span class="tag">Stakeholder Engagement</span>
+      <span class="tag">Agile / Waterfall / Hybrid</span>
+      <span class="tag">Six Sigma Tools &amp; Techniques</span>
+      <span class="tag">Business Case Development</span>
+      <span class="tag">Process Optimization</span>
+      <span class="tag">Executive Communication</span>
+      <span class="tag">KPI Reporting &amp; Governance</span>
+      <span class="tag">Budget &amp; Resource Management</span>
+      <span class="tag">Risk &amp; Issue Management</span>
+      <span class="tag">Revenue Growth Strategy</span>
+      <span class="tag">Talent Coaching &amp; Development</span>
+      <span class="tag">Data-Driven Problem Solving</span>
+      <span class="tag">Workshop Facilitation</span>
+      <span class="tag">Proactive Analytics &amp; Research</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2><span></span>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Senior Project Manager, Business Transformation</div>
+        <div class="job-dates">2018 – Jan 2026</div>
+      </div>
+      <div class="job-company">Nissan North America &nbsp;·&nbsp; Nashville, TN</div>
+      <ul>
+        <li>Led enterprise-wide transformation programs across 15+ cross-functional stakeholder groups in a global, matrixed organization, managing complex workstreams from strategy through execution and value realization.</li>
+        <li>Co-designed and launched a proprietary regional decision methodology program (the company's Six Sigma equivalent), credentialing 300+ employees and contractors and creating a certified practitioner pipeline elevated into functional project leadership roles.</li>
+        <li>Drove organizational resilience strategy across 20 business units, procuring a purpose-built continuity management platform and delivering a fully operational, company-wide business continuity program.</li>
+        <li>Orchestrated a company-wide Consent Management Platform implementation across Privacy, InfoSec, Marketing, and external vendors — auditing 20 customer-facing websites and delivering CCPA compliance.</li>
+        <li>Directed automation of revenue accrual and recognition processes, delivering a $1M–$5M solution that reduced manual accounting by 30% and increased vehicle wholesale revenue recognition by 4%.</li>
+        <li>Developed a scalable, OSHA-compliant supply chain solution for high-voltage battery transport from Japan to U.S. dealer network, receiving executive approval for the repeatable distribution protocol.</li>
+        <li>Piloted strategic OEM-to-marketplace partnership with Turo across LA and SLC markets, delivering 300 test drive offers and 5 direct vehicle sales from concept through execution.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Senior Program Manager, Global Client Experience</div>
+        <div class="job-dates">2016 – 2018</div>
+      </div>
+      <div class="job-company">Nissan North America &nbsp;·&nbsp; Nashville, TN</div>
+      <ul>
+        <li>Managed a national compliance and brand standards program across a complex vendor and licensee ecosystem, improving standards adherence from 75% to 90% network achievement.</li>
+        <li>Built and maintained strategic relationships with external vendor partners and internal business units, improving operational accountability across the program.</li>
+        <li>Translated complex program performance data into executive-level business cases that secured continued investment and drove program expansion across the national network.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Senior Program Manager, Certified Pre-Owned Program</div>
+        <div class="job-dates">2010 – 2016</div>
+      </div>
+      <div class="job-company">Nissan North America &nbsp;·&nbsp; Nashville, TN</div>
+      <ul>
+        <li>Drove 27% growth in CPO sales through integrated program strategy, cross-functional execution, and proactive analytics that identified market opportunities.</li>
+        <li>Managed high-value strategic partnerships with Autotrader, Carfax, and Cars.com, negotiating shared-value agreements and expanding national CPO program visibility across all major digital marketplaces.</li>
+        <li>Identified operational bottlenecks across the national CPO program, driving process improvements that reduced friction and improved program throughput across dealer and distribution workstreams.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Infiniti Sales Operations Specialist</div>
+        <div class="job-dates">2007 – 2010</div>
+      </div>
+      <div class="job-company">Nissan North America &nbsp;·&nbsp; Nashville, TN</div>
+      <ul>
+        <li>Developed executive sales reports and authored sales bulletins communicating performance insights and market updates across the Infiniti sales organization.</li>
+        <li>Managed the Infiniti employee vehicle purchase program, driving a 10% increase in program sales.</li>
+        <li>Redesigned the Infiniti sales operations website, improving accessibility and usability for the field sales organization.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="skills">
+    <h2><span></span>Tools &amp; Technologies</h2>
+    <div class="tools">
+      <span class="tool-tag">Asana</span>
+      <span class="tool-tag">Microsoft Project</span>
+      <span class="tool-tag">Smartsheet</span>
+      <span class="tool-tag">Jira</span>
+      <span class="tool-tag">Confluence</span>
+      <span class="tool-tag">Microsoft Word</span>
+      <span class="tool-tag">Microsoft Excel</span>
+      <span class="tool-tag">PowerPoint</span>
+      <span class="tool-tag">Teams</span>
+      <span class="tool-tag">Outlook</span>
+      <span class="tool-tag">SharePoint</span>
+      <span class="tool-tag">Microsoft Copilot</span>
+      <span class="tool-tag">Power BI</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2><span></span>Education &amp; Certifications</h2>
+    <div class="edu-item">
+      <strong>PMP® Certification</strong>
+      <span>Project Management Institute</span>
+    </div>
+    <div class="edu-item">
+      <strong>B.S. Communications</strong>
+      <span>University of Tennessee, Knoxville, TN</span>
+    </div>
+    <div class="edu-item">
+      <strong>Practical Application of Generative AI for Project Managers</strong>
+      <span>Project Management Institute &nbsp;·&nbsp; In Progress</span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section" id="contact">
+    <h2 style="color:var(--navy)">Let's Connect</h2>
+    <p>Open to senior program management and PMO leadership opportunities.<br>Reach out via email or LinkedIn.</p>
+    <a href="mailto:Hendrix.Andrea2@gmail.com" class="btn btn-primary">Send an Email</a>
+    <a href="https://linkedin.com/in/andrea-h-1b625b3" target="_blank" class="btn btn-outline">View LinkedIn</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>Andrea D. Hendrix, PMP &nbsp;·&nbsp; Nashville, TN &nbsp;·&nbsp; <a href="mailto:Hendrix.Andrea2@gmail.com" style="color:#7db8e8">Hendrix.Andrea2@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
